@@ -1,0 +1,10 @@
+{
+  "name": "youcom",
+  "version": "0.1.0",
+  "description": "Web search and page extraction for Gemini CLI through You.com's hosted MCP server. Works without an API key.",
+  "mcpServers": {
+    "you-com": {
+      "httpUrl": "https://api.you.com/mcp/free"
+    }
+  }
+}

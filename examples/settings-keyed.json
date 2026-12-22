@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "you-com": {
+      "httpUrl": "https://api.you.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${YDC_API_KEY}"
+      }
+    }
+  }
+}
