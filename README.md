@@ -5,7 +5,7 @@ A small Gemini CLI extension that adds You.com web search and page extraction th
 ## Install
 
 ```bash
-gemini extensions install https://github.com/youdotcom-oss/gemini-cli-youcom
+gemini extensions install https://github.com/brainsparker/gemini-cli-youcom
 ```
 
 Restart Gemini CLI, then run `/mcp list`. You should see `you-com` with these tools:
