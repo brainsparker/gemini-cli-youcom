@@ -1,6 +1,6 @@
 # You.com for Gemini CLI
 
-A small Gemini CLI extension that adds You.com web search and page extraction through You.com's hosted MCP server. The default setup needs no API key.
+A small Gemini CLI extension that adds You.com web search and page extraction through You.com's hosted MCP server. It also ships the guidance Gemini needs to use those tools well: a short context file, two agent skills, and three `/you` commands. The default setup needs no API key.
 
 ## Install
 
@@ -19,6 +19,32 @@ To try it from a local checkout instead:
 ```bash
 gemini extensions link /path/to/gemini-cli-youcom
 ```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `/you:search <request>` | Searches the web and answers with cited sources. |
+| `/you:read <url> [question]` | Reads one page and summarizes it, or answers your question from it. |
+| `/you:research <topic>` | Runs two or three searches, reads the best pages in full, and writes a short cited brief. |
+
+```text
+/you:search what changed in the latest Gemini CLI release
+/you:read https://geminicli.com/docs/extensions/reference/ how do extension settings work?
+/you:research MCP elicitation support across coding agents
+```
+
+The commands only write a prompt. They run no shell commands, and each one names the You.com tool to call, so you see the usual tool confirmation before anything goes out.
+
+## Search guidance
+
+You don't have to use the commands. The extension also loads guidance so that plain requests ("check the current docs for this", "is this still true?") reach You.com:
+
+- **`GEMINI.md`** is loaded into every session. It is about 1,000 characters: when to search, what each tool is for, to cite sources, and to stop when the free limit is reached.
+- **`you-web-search`** is an agent skill Gemini activates when a task needs live web data. It covers how to write a query, the `site:`, `lang:` and `loc:` filters, `freshness`, and keeping `count` low. The default of 30 results is over 40,000 characters of text.
+- **`you-read-page`** is an agent skill for reading a known URL with `you-extract`.
+
+Run `/skills list` to see both skills. To turn one off, run `gemini skills disable you-web-search`. Gemini CLI still has its built-in `google_web_search` and `web_fetch` tools. Those return a generated summary, while `you-search` returns the ranked results and `you-extract` returns the page itself as markdown.
 
 ## What the extension configures
 
@@ -63,7 +89,7 @@ The same file is in [`examples/settings-keyed.json`](examples/settings-keyed.jso
 ./scripts/validate.sh
 ```
 
-This checks the manifest, runs `gemini extensions validate` when the Gemini CLI is installed, installs the extension into a throwaway home directory, and calls the free MCP endpoint to confirm `you-search`, `you-extract`, and `you-discover` are available. Set `SKIP_NETWORK=1` to skip the live calls.
+This checks the manifest, the context file, the skill frontmatter and the command files. When the Gemini CLI is installed it also runs `gemini extensions validate`, installs the extension into a throwaway home directory, and confirms `gemini skills list` shows both skills. Last, it calls the free MCP endpoint to confirm `you-search`, `you-extract`, and `you-discover` are available and that a search and a page read both work. Set `SKIP_NETWORK=1` to skip the live calls.
 
 ## Docs
 

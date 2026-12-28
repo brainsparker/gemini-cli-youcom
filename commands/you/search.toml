@@ -1,0 +1,12 @@
+description = "Search the web with You.com and answer with cited sources"
+prompt = """
+Search the web with You.com for the request below, then answer it.
+
+1. Run the tool whose name ends with `you-search`. Use one short, natural query, and set `count` to 5 unless the request needs more. Set `freshness` when the request is about something recent.
+2. If the snippets do not answer the request, read the one or two best results with the tool whose name ends with `you-extract`.
+3. Lead with the direct answer, then the supporting facts. Cite the URL for every fact, and cite only URLs the tools returned.
+
+If no request is given, ask what to search for.
+
+Request: {{args}}
+"""

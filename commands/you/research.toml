@@ -1,0 +1,19 @@
+description = "Research a topic with You.com: several searches, the best pages read in full, a cited brief"
+prompt = """
+Research the topic below with the You.com tools and write a short, cited brief.
+
+1. Split the topic into two or three distinct questions.
+2. Run one search per question with the tool whose name ends with `you-search`. Use short, natural queries, set `count` to 5, and set `freshness` when recency matters.
+3. Pick the three or four most relevant and most primary sources across all results. Read each with the tool whose name ends with `you-extract`, one URL per call.
+4. Write the brief: the answer in two or three sentences first, then the findings grouped by question, then anything the sources disagree on or leave open.
+
+Rules:
+- Every claim carries the URL it came from. Cite only URLs the tools returned.
+- Prefer primary sources (official docs, changelogs, filings, the original post) over summaries of them.
+- Stay within about eight tool calls in total. The keyless connection allows about 100 queries per day.
+- If a tool reports that the limit is reached, stop and report what you have.
+
+If no topic is given, ask for one.
+
+Topic: {{args}}
+"""
