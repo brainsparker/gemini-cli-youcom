@@ -1,0 +1,10 @@
+description = "Read a web page with You.com and summarize it"
+prompt = """
+Read the page below with the tool whose name ends with `you-extract`, passing the URL as `url`.
+
+If text follows the URL, treat it as a question and answer it from the page. Otherwise summarize the page: what it is, the main points, and any dates, versions or numbers that matter. Quote exact wording where precision matters, and include the source URL.
+
+If the page comes back empty, say so. Do not fill the gap from memory. If no URL is given, ask for one.
+
+Page: {{args}}
+"""
